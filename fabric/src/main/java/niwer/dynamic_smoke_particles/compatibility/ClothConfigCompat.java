@@ -36,6 +36,20 @@ public class ClothConfigCompat {
                     .setSaveConsumer(config::setPerformanceProfile)
                     .build()
             );
+
+            GLOBAL.addEntry(
+                ENTRY_BUILDER.startIntField(Component.literal("Signal Fire Lifetime"), config.signalFireLifetime())
+                    .setDefaultValue(280)
+                    .setSaveConsumer(config::setSignalFireLifetime)
+                    .build()
+            );
+
+            GLOBAL.addEntry(
+                ENTRY_BUILDER.startIntField(Component.literal("Normal Fire Lifetime"), config.normalFireLifetime())
+                    .setDefaultValue(80)
+                    .setSaveConsumer(config::setNormalFireLifetime)
+                    .build()
+            );
         }
 
         return BUILDER.build();

@@ -16,7 +16,7 @@ import niwer.dynamic_smoke_particles.CampfireSmokeParticleAccessor;
 import niwer.dynamic_smoke_particles.Engine;
 import niwer.dynamic_smoke_particles.utils.ParticleUtils;
 
-@Mixin(CampfireSmokeParticle.class)
+@Mixin(priority = 1000, value = CampfireSmokeParticle.class)
 public abstract class CampfireSmokeParticleMixin extends SingleQuadParticle implements CampfireSmokeParticleAccessor {
 
 	@Unique private static final double EPS_MIN_MOVEMENT = 1.0E-7D;
@@ -27,6 +27,7 @@ public abstract class CampfireSmokeParticleMixin extends SingleQuadParticle impl
 
 	private CampfireSmokeParticleMixin(final ClientLevel level, final double x, final double y, final double z, final double xa, final double ya, final double za, final boolean isSignalFire, final TextureAtlasSprite sprite) {
 		super(level, x, y, z, sprite);
+		this.lifetime = this.random.nextInt(50) + (isSignalFire ? Engine.config().signalFireLifetime() : Engine.config().normalFireLifetime()); // 280 for signal fire, 80 for normal fire by default, or whatever the user sets in the config
 	}
 
 	@Inject(at = @At("HEAD"), method = "tick", cancellable = true)
@@ -53,8 +54,8 @@ public abstract class CampfireSmokeParticleMixin extends SingleQuadParticle impl
 
 			if (requestedYMotion != 0.0D && Math.abs(this.y - previousY) < EPS_MIN_MOVEMENT) {
 				switch (Engine.config().performanceProfile()) {
-					case SIMPLE -> ParticleUtils.applySimpleVerticalStallResponse(this, RND_SOURCE);
-					case COMPLEX -> ParticleUtils.applyComplexVerticalStallResponse(this, RND_SOURCE);
+					case FAST -> ParticleUtils.applySimpleVerticalStallResponse(this, RND_SOURCE);
+					case SMART -> ParticleUtils.applyComplexVerticalStallResponse(this, RND_SOURCE);
 				}
 			}
 
