@@ -27,7 +27,7 @@ public abstract class CampfireSmokeParticleMixin extends SingleQuadParticle impl
 
 	private CampfireSmokeParticleMixin(final ClientLevel level, final double x, final double y, final double z, final double xa, final double ya, final double za, final boolean isSignalFire, final TextureAtlasSprite sprite) {
 		super(level, x, y, z, sprite);
-		this.lifetime = this.random.nextInt(50) + (isSignalFire ? Engine.config().signalFireLifetime() : Engine.config().normalFireLifetime()); // 280 for signal fire, 80 for normal fire by default, or whatever the user sets in the config
+		this.lifetime = this.random.nextInt(50) + (isSignalFire ? Engine.config().signalLifetime() : Engine.config().normalLifetime()); // 280 for signal fire, 80 for normal fire by default, or whatever the user sets in the config
 	}
 
 	@Inject(at = @At("HEAD"), method = "tick", cancellable = true)

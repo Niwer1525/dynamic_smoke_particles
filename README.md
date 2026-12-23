@@ -15,3 +15,6 @@ A: Yes! I plan to actively maintain and update the mod for future releases.
 | Mod | What does this mod do |
 | --- | --- |
 | [Ripple](https://modrinth.com/mod/ripple) | Makes particles interact with entities |
+
+## Localization
+The mod is fully localized in English and French. If you want to contribute to the localization, please feel free to submit a pull request with your changes. You can find the localization files in `common/src/main/resources/assets/dynbamic_smoke_particles/lang/`.

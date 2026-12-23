@@ -1,0 +1,8 @@
+{
+    "gui.config.title": "Dynamic Smoke Particles Configuration",
+    "gui.config.category.general": "Global Settings",
+    "gui.config.category.general.enabled": "Enabled",
+    "gui.config.category.general.performance": "Performance Profile",
+    "gui.config.category.general.signalLifetime": "Signal Smoke Lifetime",
+    "gui.config.category.general.normalLifetime": "Normal Smoke Lifetime"
+}

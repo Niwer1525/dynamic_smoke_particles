@@ -1,0 +1,8 @@
+{
+    "gui.config.title": "Configuration des particules de fumée dynamiques",
+    "gui.config.category.general": "Paramètres globaux",
+    "gui.config.category.general.enabled": "Activé",
+    "gui.config.category.general.performance": "Profil de performance",
+    "gui.config.category.general.signalLifetime": "Durée de vie de la fumée signal",
+    "gui.config.category.general.normalLifetime": "Durée de vie de la fumée normale"
+}

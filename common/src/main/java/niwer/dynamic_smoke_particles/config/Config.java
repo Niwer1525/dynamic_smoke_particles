@@ -21,18 +21,18 @@ public class Config {
 
     private boolean enabled = true;
     private PerformanceProfile performanceProfile = PerformanceProfile.SMART;
-    private int signalFireLifetime = 280;
-    private int normalFireLifetime = 80;
+    private int signalLifetime = 280;
+    private int normalLifetime = 80;
 
     private Config() {}
 
-    public int signalFireLifetime() { return signalFireLifetime; }
+    public int signalLifetime() { return signalLifetime; }
 
-    public void setSignalFireLifetime(int signalFireLifetime) { this.signalFireLifetime = signalFireLifetime; }
+    public void setSignalLifetime(int lifetime) { this.signalLifetime = lifetime; }
 
-    public int normalFireLifetime() { return normalFireLifetime; }
+    public int normalLifetime() { return normalLifetime; }
 
-    public void setNormalFireLifetime(int normalFireLifetime) { this.normalFireLifetime = normalFireLifetime; }
+    public void setNormalLifetime(int lifetime) { this.normalLifetime = lifetime; }
 
     public PerformanceProfile performanceProfile() { return performanceProfile; }
 
